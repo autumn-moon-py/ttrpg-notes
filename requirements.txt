@@ -1,0 +1,10 @@
+qwen-asr
+sherpa-onnx
+scikit-learn
+fastapi
+uvicorn
+zhconv
+pypinyin
+numpy
+soundcard
+parselmouth

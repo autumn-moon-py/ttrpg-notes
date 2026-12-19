@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "name": "Tinda - 关于我在交友APP匹配到猎犬这件事",
+  "scope": "module",
+  "notes": "从模组原文抽取的专名。fixes 为常见听错写法，会替换成 canonical；variants 为等价写法，不替换。",
+  "terms": [
+    {
+      "canonical": "高原穂",
+      "variants": [
+        "高原穗",
+        "穂"
+      ],
+      "fixes": [
+        "高原惠",
+        "高原慧"
+      ],
+      "kind": "person",
+      "weight": 100
+    },
+    {
+      "canonical": "高原麻理",
+      "variants": [
+        "麻理"
+      ],
+      "fixes": [
+        "高原真理",
+        "高原玛丽",
+        "麻里",
+        "马理",
+        "玛丽",
+        "玛莉",
+        "高原理"
+      ],
+      "kind": "person",
+      "weight": 100
+    },
+    {
+      "canonical": "小菊",
+      "variants": [
+        "菊"
+      ],
+      "fixes": [
+        "小橘",
+        "小局",
+        "小鞠"
+      ],
+      "kind": "person",
+      "weight": 100
+    },
+    {
+      "canonical": "柴山和明",
+      "variants": [
+        "柴山"
+      ],
+      "fixes": [
+        "柴山和名",
+        "柴山克明"
+      ],
+      "kind": "person",
+      "weight": 95
+    },
+    {
+      "canonical": "白井拓人",
+      "variants": [],
+      "fixes": [],
+      "kind": "person",
+      "weight": 80
+    },
+    {
+      "canonical": "田口泰造",
+      "variants": [],
+      "fixes": [],
+      "kind": "person",
+      "weight": 80
+    },
+    {
+      "canonical": "藤井由香",
+      "variants": [],
+      "fixes": [
+        "藤井优香"
+      ],
+      "kind": "person",
+      "weight": 85
+    },
+    {
+      "canonical": "伊格",
+      "variants": [],
+      "fixes": [
+        "伊戈",
+        "依格"
+      ],
+      "kind": "lore",
+      "weight": 85
+    },
+    {
+      "canonical": "弹琴岛",
+      "variants": [],
+      "fixes": [
+        "潭青岛",
+        "檀青岛",
+        "谈青岛",
+        "弹琴道",
+        "弹清岛"
+      ],
+      "kind": "place",
+      "weight": 95
+    },
+    {
+      "canonical": "若松屋",
+      "variants": [],
+      "fixes": [
+        "弱松屋",
+        "若淞屋",
+        "洛苏屋",
+        "落苏屋",
+        "洛松屋"
+      ],
+      "kind": "place",
+      "weight": 95
+    },
+    {
+      "canonical": "七伏",
+      "variants": [
+        "七伏市"
+      ],
+      "fixes": [
+        "祈福",
+        "七福"
+      ],
+      "kind": "place",
+      "weight": 85
+    },
+    {
+      "canonical": "七伏町",
+      "variants": [],
+      "fixes": [
+        "七福町",
+        "七幅町",
+        "祈福町"
+      ],
+      "kind": "place",
+      "weight": 90
+    },
+    {
+      "canonical": "七伏渔港",
+      "variants": [
+        "渔港"
+      ],
+      "fixes": [
+        "七福渔港",
+        "七伏鱼港",
+        "祈福渔港",
+        "祈福鱼港",
+        "起伏渔港",
+        "渝港",
+        "鱼港码头"
+      ],
+      "kind": "place",
+      "weight": 85
+    },
+    {
+      "canonical": "带切桥",
+      "variants": [],
+      "fixes": [
+        "代切桥",
+        "袋切桥"
+      ],
+      "kind": "place",
+      "weight": 85
+    },
+    {
+      "canonical": "后山",
+      "variants": [],
+      "fixes": [],
+      "kind": "place",
+      "weight": 75
+    },
+    {
+      "canonical": "市立七伏图书馆",
+      "variants": [
+        "七伏图书馆",
+        "图书馆"
+      ],
+      "fixes": [
+        "西湖图书馆",
+        "西伏图书馆",
+        "七福图书馆"
+      ],
+      "kind": "place",
+      "weight": 80
+    },
+    {
+      "canonical": "TINDALOS株式会社",
+      "variants": [
+        "TINDALOS",
+        "Tindalos"
+      ],
+      "fixes": [
+        "天达罗斯",
+        "廷达罗斯株式会社"
+      ],
+      "kind": "org",
+      "weight": 85
+    },
+    {
+      "canonical": "柴山气象工学",
+      "variants": [
+        "气象工学"
+      ],
+      "fixes": [
+        "柴山气象工业",
+        "柴山气象工雪"
+      ],
+      "kind": "org",
+      "weight": 80
+    },
+    {
+      "canonical": "七伏大学",
+      "variants": [],
+      "fixes": [
+        "七福大学"
+      ],
+      "kind": "org",
+      "weight": 75
+    },
+    {
+      "canonical": "Tinda",
+      "variants": [
+        "Tinda APP",
+        "交友APP"
+      ],
+      "fixes": [
+        "听达",
+        "天达",
+        "听打",
+        "天打",
+        "听大"
+      ],
+      "kind": "item",
+      "weight": 90
+    },
+    {
+      "canonical": "Tinda-Neo",
+      "variants": [],
+      "fixes": [
+        "Tina Neo",
+        "Tinda Neo",
+        "听打Neo",
+        "天打Neo"
+      ],
+      "kind": "item",
+      "weight": 75
+    },
+    {
+      "canonical": "七伏町地图大全",
+      "variants": [
+        "地图大全"
+      ],
+      "fixes": [
+        "欺负厅地图大全",
+        "七福町地图大全",
+        "七伏厅地图大全"
+      ],
+      "kind": "clue",
+      "weight": 85
+    },
+    {
+      "canonical": "青楼",
+      "variants": [
+        "游郭"
+      ],
+      "fixes": [
+        "青龙"
+      ],
+      "kind": "lore",
+      "weight": 70
+    },
+    {
+      "canonical": "锐角",
+      "variants": [],
+      "fixes": [
+        "瑞角"
+      ],
+      "kind": "clue",
+      "weight": 60
+    },
+    {
+      "canonical": "支配血清",
+      "variants": [],
+      "fixes": [
+        "支配血青",
+        "支配血清"
+      ],
+      "kind": "item",
+      "weight": 80
+    },
+    {
+      "canonical": "蓝色脓液",
+      "variants": [
+        "脓液",
+        "蓝色粘液"
+      ],
+      "fixes": [
+        "浓叶",
+        "浓液",
+        "脓叶",
+        "蓝色浓叶",
+        "莲叶",
+        "蓝叶"
+      ],
+      "kind": "clue",
+      "weight": 80
+    },
+    {
+      "canonical": "时空投影",
+      "variants": [
+        "投影"
+      ],
+      "fixes": [
+        "时空透影",
+        "时空投影术"
+      ],
+      "kind": "lore",
+      "weight": 75
+    },
+    {
+      "canonical": "廷达罗斯猎犬",
+      "variants": [
+        "猎犬",
+        "廷达罗斯"
+      ],
+      "fixes": [
+        "丁达罗斯",
+        "廷达洛斯",
+        "廷达罗斯猎狗"
+      ],
+      "kind": "lore",
+      "weight": 80
+    },
+    {
+      "canonical": "鳞族人",
+      "variants": [
+        "鳞族"
+      ],
+      "fixes": [
+        "林族人",
+        "麟族人",
+        "鳞族任",
+        "邻族人",
+        "邻族"
+      ],
+      "kind": "lore",
+      "weight": 75
+    },
+    {
+      "canonical": "纳卡尔语",
+      "variants": [
+        "纳卡尔"
+      ],
+      "fixes": [
+        "娜卡尔语"
+      ],
+      "kind": "lore",
+      "weight": 70
+    },
+    {
+      "canonical": "瓦卢西亚",
+      "variants": [],
+      "fixes": [
+        "瓦露西亚"
+      ],
+      "kind": "lore",
+      "weight": 70
+    },
+    {
+      "canonical": "姆大陆",
+      "variants": [
+        "穆大陆"
+      ],
+      "fixes": [],
+      "kind": "lore",
+      "weight": 65
+    },
+    {
+      "canonical": "三味线",
+      "variants": [],
+      "fixes": [
+        "三位线",
+        "三位信",
+        "三味弦",
+        "三味仙",
+        "三线"
+      ],
+      "kind": "item",
+      "weight": 90
+    },
+    {
+      "canonical": "御三家",
+      "variants": [],
+      "fixes": [
+        "御三甲",
+        "御三家技能"
+      ],
+      "kind": "meta",
+      "weight": 55
+    },
+    {
+      "canonical": "三木",
+      "variants": [],
+      "fixes": [
+        "三目"
+      ],
+      "kind": "person",
+      "weight": 90
+    },
+    {
+      "canonical": "存命围巾",
+      "variants": [],
+      "fixes": [
+        "存命为金",
+        "存命为"
+      ],
+      "kind": "item",
+      "weight": 85
+    },
+    {
+      "canonical": "Pindalos",
+      "variants": [],
+      "fixes": [
+        "TinderLoss",
+        "Tinder Loss"
+      ],
+      "kind": "org",
+      "weight": 85
+    },
+    {
+      "canonical": "终端",
+      "variants": [],
+      "fixes": [
+        "中端"
+      ],
+      "kind": "item",
+      "weight": 85
+    },
+    {
+      "canonical": "言灵笔",
+      "variants": [],
+      "fixes": [
+        "眼力笔"
+      ],
+      "kind": "item",
+      "weight": 85
+    }
+  ]
+}

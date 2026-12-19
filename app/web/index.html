@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑团笔记</title>
+<style>
+  :root {
+    --bg: #111317;
+    --panel: #181b20;
+    --panel-2: #1f232a;
+    --border: #2a2f37;
+    --text: #e6e8ec;
+    --muted: #8b93a1;
+    --accent: #4ade80;
+    --accent-dim: rgba(74, 222, 128, 0.12);
+    --warn: #f0a23a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow: hidden;
+  }
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  .app {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 320px;
+    grid-template-rows: 46px minmax(0, 1fr);
+    grid-template-areas: "top top top" "left center right";
+    height: 100vh;
+  }
+
+  .topbar {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .brand { font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+  .topbar .meta { display: flex; gap: 16px; color: var(--muted); font-size: 12px; }
+
+  .left {
+    grid-area: left;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+  .group { padding: 0 12px 14px; }
+  .group h3 {
+    margin: 6px 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .item:hover { background: var(--panel-2); }
+  .item.active { background: var(--accent-dim); color: var(--accent); }
+  .item .n { color: var(--muted); font-size: 12px; }
+
+  .center {
+    grid-area: center;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 0;
+  }
+  .doc {
+    overflow-y: auto;
+    padding: 26px 44px 20px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .sec { margin-bottom: 28px; }
+  .sec h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec h2 .lock {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--warn);
+    cursor: pointer;
+    border: 1px solid rgba(240, 162, 58, .4);
+    border-radius: 4px;
+    padding: 0 6px;
+  }
+  .sec .body { color: var(--text); }
+  .sec .body p { margin: 0 0 10px; white-space: pre-wrap; }
+  .sec .body ul { margin: 0 0 10px; padding-left: 20px; }
+  .sec .body li { margin-bottom: 3px; }
+  .sec .empty { color: var(--muted); font-size: 13px; }
+  .sec textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    resize: vertical;
+  }
+
+  .composer {
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    padding: 10px 44px 12px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .quote {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    background: var(--panel-2);
+    border-left: 2px solid var(--accent);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .quote .qtext { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  textarea.input {
+    width: 100%;
+    resize: none;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+  }
+  textarea.input:focus { border-color: var(--accent); }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .hint code { color: var(--accent); }
+
+  .right {
+    grid-area: right;
+    display: grid;
+    grid-template-rows: 34px minmax(0, 1fr);
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    min-height: 0;
+  }
+  .right-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .utts { overflow-y: auto; padding: 6px 8px 20px; }
+  .utt {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    padding: 5px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .utt:hover { background: var(--panel-2); }
+  .utt.sel { background: var(--accent-dim); }
+  .utt .t { color: var(--muted); font-size: 11px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .utt .x { word-break: break-word; }
+  .utt .x .spk {
+    font-size: 11px;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-right: 6px;
+    cursor: pointer;
+  }
+  .spk.s0 { background: rgba(74, 222, 128, .14); color: #4ade80; }
+  .spk.s1 { background: rgba(138, 180, 248, .14); color: #8ab4f8; }
+  .spk.s2 { background: rgba(195, 155, 245, .14); color: #c39bf5; }
+  .spk.s3 { background: rgba(240, 162, 58, .14); color: #f0a23a; }
+  .utt.corrected .x { color: var(--accent); }
+
+  @media (max-width: 1100px) {
+    .app { grid-template-columns: 180px minmax(0, 1fr) 0; }
+    .right { display: none; }
+    .doc { padding: 20px 24px; }
+    .composer { padding: 10px 24px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">跑团笔记</div>
+    <div class="meta">
+      <span id="clock">00:00:00</span>
+      <span id="ai">AI</span>
+      <span id="status">连接中</span>
+    </div>
+  </header>
+
+  <aside class="left">
+    <div class="group">
+      <h3>目录</h3>
+      <div id="outline"></div>
+    </div>
+    <div class="group">
+      <h3>说话人</h3>
+      <div id="speakers"></div>
+    </div>
+    <div class="group">
+      <h3>工具</h3>
+      <div id="tools"></div>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="doc" id="doc"></div>
+    <div class="composer">
+      <div class="quote" id="quote" style="display:none">
+        <span class="qtext" id="quoteText"></span>
+        <button id="quoteCorrect">纠正此句</button>
+        <button id="quoteAdd">写入笔记</button>
+        <button id="quoteClear">取消</button>
+      </div>
+      <textarea class="input" id="input" rows="2" placeholder="记笔记，回车写入当前章节。输入 / 选择章节或命令"></textarea>
+      <div class="bar">
+        <div class="hint">写入：<code id="target">剧情进展</code>　<code>/线索</code> <code>/npc</code> <code>/地点</code> <code>/物品</code> <code>/待办</code> <code>/剧情</code>　<code>/词 名字 别名</code></div>
+        <button id="send">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="right-head"><span>转写</span><span id="count">0</span></div>
+    <div class="utts" id="utts"></div>
+  </aside>
+</div>
+
+<script>
+const state = {
+  utterances: [],
+  sections: [],
+  terms: [],
+  speakers: {},
+  selected: null,
+  mode: 'note',
+  target: 'plot',
+  uttIndex: new Map(),
+};
+
+const $ = (id) => document.getElementById(id);
+const docEl = $('doc');
+const uttsEl = $('utts');
+const inputEl = $('input');
+const DEFAULT_PLACEHOLDER = '记笔记，回车写入当前章节。输入 / 选择章节或命令';
+const KEY_TITLE = { plot: '剧情进展', clue: '线索', npc: '人物', place: '地点', item: '物品', todo: '待办' };
+
+function fmt(t) {
+  const s = Math.floor(t || 0);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return (h > 0 ? String(h).padStart(2, '0') + ':' : '') +
+    String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+}
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// ---------- 转写 ----------
+function fillUtteranceRow(row, u) {
+  row.innerHTML = '';
+  row.appendChild(el('span', 't', fmt(u.t_start)));
+  const x = el('span', 'x');
+  if (u.speaker_id !== null && u.speaker_id !== undefined) {
+    const spk = el('span', 'spk s' + (u.speaker_id % 4), speakerLabel(u.speaker_id));
+    spk.title = '点击重命名这个说话人';
+    spk.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      renameSpeaker(u.speaker_id);
+    });
+    x.appendChild(spk);
+  }
+  x.appendChild(document.createTextNode(u.final_text));
+  row.appendChild(x);
+}
+
+function upsertUtterance(u) {
+  const existing = state.uttIndex.get(u.id);
+  if (existing) return;
+  state.utterances.push(u);
+  state.uttIndex.set(u.id, u);
+
+  const row = el('div', 'utt');
+  row.dataset.id = u.id;
+  fillUtteranceRow(row, u);
+  row.addEventListener('click', () => selectUtterance(u.id));
+  uttsEl.appendChild(row);
+  uttsEl.scrollTop = uttsEl.scrollHeight;
+  $('count').textContent = String(state.utterances.length);
+}
+
+function updateUtterance(u) {
+  const existing = state.uttIndex.get(u.id);
+  if (!existing) return;
+  Object.assign(existing, u);
+  const row = uttsEl.querySelector(`[data-id="${u.id}"]`);
+  if (row) fillUtteranceRow(row, existing);
+  if (state.selected && state.selected.id === u.id) {
+    $('quoteText').textContent = fmt(existing.t_start) + '  ' + existing.final_text;
+  }
+}
+
+function selectUtterance(id) {
+  state.selected = state.uttIndex.get(id) || null;
+  state.mode = 'note';
+  uttsEl.querySelectorAll('.utt').forEach((n) => n.classList.remove('sel'));
+  const row = uttsEl.querySelector(`[data-id="${id}"]`);
+  if (row) {
+    row.classList.add('sel');
+    row.scrollIntoView({ block: 'nearest' });
+  }
+  const q = $('quote');
+  if (state.selected) {
+    q.style.display = 'flex';
+    $('quoteText').textContent = fmt(state.selected.t_start) + '  ' + state.selected.final_text;
+    inputEl.placeholder = '直接输入仍是写入章节；想改这句请点「纠正此句」';
+  } else {
+    q.style.display = 'none';
+    inputEl.placeholder = DEFAULT_PLACEHOLDER;
+  }
+}
+
+function enterCorrectMode() {
+  if (!state.selected) return;
+  state.mode = 'correct';
+  inputEl.value = state.selected.final_text;
+  inputEl.placeholder = '输入正确文本，回车提交纠正';
+  inputEl.focus();
+  inputEl.select();
+}
+
+function clearSelection() {
+  state.selected = null;
+  state.mode = 'note';
+  uttsEl.querySelectorAll('.utt').forEach((n) => n.classList.remove('sel'));
+  $('quote').style.display = 'none';
+  inputEl.placeholder = DEFAULT_PLACEHOLDER;
+}
+
+// ---------- 文档 ----------
+function renderMarkdown(container, text) {
+  container.innerHTML = '';
+  const blocks = String(text || '').split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  for (const block of blocks) {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (lines.length && lines.every((l) => l.startsWith('- '))) {
+      const ul = document.createElement('ul');
+      for (const line of lines) {
+        ul.appendChild(el('li', null, line.slice(2)));
+      }
+      container.appendChild(ul);
+    } else {
+      const p = el('p', null, block);
+      container.appendChild(p);
+    }
+  }
+}
+
+async function loadDoc() {
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA' && document.activeElement.closest('.sec')) {
+    return;
+  }
+  const list = await fetch('/api/doc').then((r) => r.json());
+  state.sections = list;
+  renderDoc();
+  renderOutline();
+}
+
+function renderDoc() {
+  docEl.innerHTML = '';
+  for (const sec of state.sections) {
+    const box = el('section', 'sec');
+    box.dataset.key = sec.key;
+    const h = el('h2');
+    h.appendChild(document.createTextNode(sec.title));
+    if (sec.locked) {
+      const lock = el('span', 'lock', '已锁定，点击解锁');
+      lock.addEventListener('click', async () => {
+        await fetch(`/api/doc/${sec.key}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: sec.content, locked: false }),
+        });
+        loadDoc();
+      });
+      h.appendChild(lock);
+    }
+    box.appendChild(h);
+
+    const body = el('div', 'body');
+    if (sec.content.trim()) {
+      renderMarkdown(body, sec.content);
+    } else {
+      body.appendChild(el('div', 'empty', '暂无内容'));
+    }
+    body.title = '双击编辑';
+    body.addEventListener('dblclick', () => startEdit(box, sec));
+    box.appendChild(body);
+    docEl.appendChild(box);
+  }
+}
+
+function startEdit(box, sec) {
+  const body = box.querySelector('.body');
+  const ta = document.createElement('textarea');
+  ta.value = sec.content;
+  body.replaceWith(ta);
+  ta.focus();
+  const save = async () => {
+    await fetch(`/api/doc/${sec.key}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: ta.value.trim(), locked: true }),
+    });
+    setStatus('已保存并锁定：' + sec.title);
+    await loadDoc();
+  };
+  ta.addEventListener('blur', save, { once: true });
+  ta.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { ta.value = sec.content; ta.blur(); }
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); ta.blur(); }
+  });
+}
+
+async function appendTo(key, text) {
+  const r = await fetch('/api/doc/append', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, text }),
+  });
+  if (!r.ok) return false;
+  await loadDoc();
+  return true;
+}
+
+// ---------- 目录 ----------
+function renderOutline() {
+  const box = $('outline');
+  box.innerHTML = '';
+  for (const sec of state.sections) {
+    const chars = sec.content.replace(/\s/g, '').length;
+    const it = el('div', sec.key === state.target ? 'item active' : 'item');
+    it.appendChild(el('span', null, sec.key === state.target ? '· ' + sec.title : sec.title));
+    it.appendChild(el('span', 'n', chars ? String(chars) : ''));
+    it.addEventListener('click', () => {
+      state.target = sec.key;
+      $('target').textContent = KEY_TITLE[sec.key] || sec.title;
+      renderOutline();
+      const target = docEl.querySelector(`[data-key="${sec.key}"]`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      inputEl.focus();
+    });
+    box.appendChild(it);
+  }
+}
+
+// ---------- 说话人 ----------
+function speakerLabel(label) {
+  const s = state.speakers[label];
+  if (s && s.name) return s.name;
+  const g = s && (s.gender === '男' || s.gender === '女') ? `（${s.gender}）` : '';
+  return `说话人 ${label}${g}`;
+}
+
+async function loadSpeakers() {
+  const list = await fetch('/api/speakers').then((r) => r.json());
+  state.speakers = {};
+  for (const s of list) {
+    state.speakers[s.label] = { name: s.name || '', gender: s.gender || '' };
+  }
+  renderSpeakers();
+}
+
+function renderSpeakers() {
+  const box = $('speakers');
+  box.innerHTML = '';
+  const labels = Object.keys(state.speakers).map(Number).sort((a, b) => a - b);
+  if (!labels.length) {
+    box.appendChild(el('div', 'item', '未分离'));
+    return;
+  }
+  for (const label of labels) {
+    const n = state.utterances.filter((u) => u.speaker_id === label).length;
+    const it = el('div', 'item');
+    it.appendChild(el('span', null, speakerLabel(label)));
+    it.appendChild(el('span', 'n', String(n)));
+    it.addEventListener('click', () => renameSpeaker(label));
+    box.appendChild(it);
+  }
+}
+
+async function renameSpeaker(label) {
+  const cur = (state.speakers[label] || {}).name || '';
+  const name = window.prompt('这个说话人是谁？（留空则重置）', cur);
+  if (name === null) return;
+  await fetch(`/api/speakers/${label}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name }),
+  });
+  await loadSpeakers();
+  await renderAllUtterances();
+}
+
+async function renderAllUtterances() {
+  const list = await fetch('/api/utterances').then((r) => r.json());
+  uttsEl.innerHTML = '';
+  state.utterances = [];
+  state.uttIndex.clear();
+  for (const u of list) upsertUtterance(u);
+}
+
+// ---------- 词表 ----------
+async function loadTerms() {
+  const list = await fetch('/api/terms').then((r) => r.json());
+  state.terms = list;
+  const box = $('tools');
+  box.innerHTML = '';
+  const it = el('div', 'item');
+  it.appendChild(el('span', null, '会话词表'));
+  it.appendChild(el('span', 'n', String(list.length)));
+  box.appendChild(it);
+  for (const t of list.slice(-5).reverse()) {
+    const row = el('div', 'item', t.canonical);
+    row.appendChild(el('span', 'n', t.kind || ''));
+    box.appendChild(row);
+  }
+}
+
+async function addTerm(args) {
+  const [canonical, ...aliases] = args;
+  if (!canonical) return;
+  const r = await fetch('/api/terms', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ canonical, aliases, kind: 'person' }),
+  });
+  if (!r.ok) return;
+  const data = await r.json();
+  await renderAllUtterances();
+  await loadTerms();
+  setStatus(`已加词 ${canonical}，更正 ${data.changed.length} 处`);
+}
+
+// ---------- 输入 ----------
+async function correctUtterance(text) {
+  const u = state.selected;
+  if (!u) return;
+  const r = await fetch(`/api/utterances/${u.id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  });
+  if (!r.ok) return;
+  u.final_text = text;
+  const node = uttsEl.querySelector(`[data-id="${u.id}"] .x`);
+  if (node) {
+    const spk = node.querySelector('.spk');
+    node.textContent = '';
+    if (spk) node.appendChild(spk);
+    node.appendChild(document.createTextNode(text));
+  }
+  clearSelection();
+}
+
+const COMMANDS = {
+  '词': (a) => addTerm(a),
+  '线索': (a) => appendTo('clue', a.join(' ')),
+  'npc': (a) => appendTo('npc', a.join(' ')),
+  '人物': (a) => appendTo('npc', a.join(' ')),
+  '地点': (a) => appendTo('place', a.join(' ')),
+  '物品': (a) => appendTo('item', a.join(' ')),
+  '待办': (a) => appendTo('todo', a.join(' ')),
+  '剧情': (a) => appendTo('plot', a.join(' ')),
+};
+
+async function submit() {
+  const raw = inputEl.value.trim();
+  if (!raw) return;
+  if (raw.startsWith('/') && state.mode !== 'correct') {
+    const body = raw.slice(1).trim();
+    const sp = body.indexOf(' ');
+    const name = sp === -1 ? body : body.slice(0, sp);
+    const rest = sp === -1 ? [] : body.slice(sp + 1).split(/\s+/).filter(Boolean);
+    const fn = COMMANDS[name];
+    if (fn) {
+      await fn(rest);
+      inputEl.value = '';
+      return;
+    }
+    setStatus('未知命令：' + name);
+    return;
+  }
+  if (state.mode === 'correct' && state.selected) {
+    await correctUtterance(raw);
+  } else {
+    const ok = await appendTo(state.target, raw);
+    if (!ok) return;
+  }
+  inputEl.value = '';
+  autoGrow();
+}
+
+function autoGrow() {
+  inputEl.style.height = 'auto';
+  inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + 'px';
+}
+
+function setStatus(msg) {
+  $('status').textContent = msg;
+}
+
+// ---------- 初始化 ----------
+async function refreshUtterances() {
+  const r = await fetch('/api/utterances');
+  const list = await r.json();
+  for (const u of list) upsertUtterance(u);
+}
+
+async function boot() {
+  await loadDoc();
+  await loadTerms();
+  await loadSpeakers();
+  await refreshUtterances();
+  renderSpeakers();
+
+  try {
+    const st = await fetch('/api/status').then((r) => r.json());
+    $('ai').textContent = st.llm ? 'AI ' + st.llm_desc : 'AI 未连接';
+    $('ai').style.color = st.llm ? 'var(--accent)' : 'var(--warn)';
+  } catch (_) {
+    $('ai').textContent = 'AI 未知';
+  }
+
+  const es = new EventSource('/events');
+  es.onmessage = (e) => {
+    try {
+      const u = JSON.parse(e.data);
+      upsertUtterance(u);
+      // 实时链路出现新说话人时刷新列表，方便立刻手动标记姓名
+      if (u.speaker_id !== null && u.speaker_id !== undefined && !(u.speaker_id in state.speakers)) {
+        loadSpeakers().then(renderAllUtterances);
+      }
+    } catch (_) {}
+  };
+  es.addEventListener('update', (e) => {
+    try { updateUtterance(JSON.parse(e.data)); } catch (_) {}
+  });
+  es.addEventListener('done', () => setStatus('回放结束'));
+  es.addEventListener('empty', () => setStatus('暂无转写'));
+  es.onerror = () => setStatus('连接中断');
+
+  // 每 5 秒拉一次文档，AI 的整理结果会在这个节奏下出现
+  setInterval(() => { loadDoc(); }, 5000);
+
+  setInterval(() => {
+    if (state.utterances.length) {
+      $('clock').textContent = fmt(state.utterances[state.utterances.length - 1].t_start);
+    }
+  }, 1000);
+}
+
+inputEl.addEventListener('input', autoGrow);
+inputEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
+  if (e.key === 'Escape') { clearSelection(); inputEl.value = ''; }
+});
+$('send').addEventListener('click', submit);
+$('quoteCorrect').addEventListener('click', enterCorrectMode);
+$('quoteAdd').addEventListener('click', async () => {
+  if (!state.selected) return;
+  await appendTo(state.target, state.selected.final_text);
+  clearSelection();
+});
+$('quoteClear').addEventListener('click', clearSelection);
+
+boot();
+</script>
+</body>
+</html>

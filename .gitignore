@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 模型与运行时产物
+data/models/
+data/chunks/
+data/media/
+data/db/
+*.log
+*.tmp
+
+# 本地敏感配置与声纹档案
+data/hf.env
+data/llm.env
+data/speaker_profiles.json
+
+# 工具临时目录与本地归档
+.screenshots/
+archive/

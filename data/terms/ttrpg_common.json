@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "name": "通用跑团语汇",
+  "scope": "general",
+  "notes": "只放跨规则通用的内容：角色称谓、判定口语、桌面行为语。不含任何单一规则系统的专有名词，规则相关一律放 rulebook 包。",
+  "terms": [
+    { "canonical": "主持人", "variants": ["GM", "gm", "DM", "dm", "游戏主持人"], "fixes": [], "kind": "role" },
+    { "canonical": "玩家", "variants": ["PL", "pl"], "fixes": [], "kind": "role" },
+    { "canonical": "PC", "variants": ["pc", "玩家角色"], "fixes": [], "kind": "role" },
+    { "canonical": "NPC", "variants": ["npc", "非玩家角色"], "fixes": [], "kind": "role" },
+
+    { "canonical": "检定", "variants": ["roll", "掷骰", "过判定", "过个", "投一个"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "大成功", "variants": ["暴击", "会心", "crit"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "大失败", "variants": ["致命失误", "fumble"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "难度", "variants": ["难度等级", "DC"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "对抗", "variants": ["对抗检定", "对拼", "opposed"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "出目", "variants": ["骰值", "点数"], "fixes": [], "kind": "mechanic" },
+    { "canonical": "暗骰", "variants": ["暗投", "隐藏骰"], "fixes": [], "kind": "mechanic" },
+
+    { "canonical": "骰娘", "variants": ["骰子机器人", "dice bot"], "fixes": [], "kind": "tool" },
+    { "canonical": "骰点", "variants": ["骰子结果"], "fixes": [], "kind": "tool" },
+    { "canonical": "面团", "variants": ["线下团"], "fixes": [], "kind": "tool" },
+    { "canonical": "网团", "variants": ["线上团"], "fixes": [], "kind": "tool" },
+    { "canonical": "语音团", "variants": [], "fixes": [], "kind": "tool" },
+    { "canonical": "文字团", "variants": ["文字跑团"], "fixes": [], "kind": "tool" },
+
+    { "canonical": "模组", "variants": ["剧本", "本子", "团本"], "fixes": [], "kind": "meta" },
+    { "canonical": "车卡", "variants": ["建卡", "做卡", "捏卡"], "fixes": [], "kind": "meta" },
+    { "canonical": "房规", "variants": ["村规", "家规"], "fixes": [], "kind": "meta" },
+    { "canonical": "开团", "variants": ["开局", "起团"], "fixes": [], "kind": "meta" },
+    { "canonical": "结团", "variants": ["收团", "完结"], "fixes": [], "kind": "meta" },
+    { "canonical": "补团", "variants": ["续团"], "fixes": [], "kind": "meta" },
+    { "canonical": "撕卡", "variants": ["角色死亡"], "fixes": [], "kind": "meta" },
+    { "canonical": "回档", "variants": ["读档", "倒带"], "fixes": [], "kind": "meta" },
+    { "canonical": "导入", "variants": ["序章", "开场"], "fixes": [], "kind": "meta" },
+    { "canonical": "幕间", "variants": ["间章", "过场"], "fixes": [], "kind": "meta" },
+    { "canonical": "复盘", "variants": ["回顾"], "fixes": [], "kind": "meta" },
+
+    { "canonical": "线索", "variants": ["情报", "提示"], "fixes": [], "kind": "clue" }
+  ]
+}
