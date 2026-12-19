@@ -39,6 +39,8 @@ pwsh -NoProfile -File .\install.ps1 -Cuda -Diar
 
 ```powershell
 pwsh -NoProfile -File .\run_live.ps1 -Module module_tinda -Profile 失乐园-第一车
+# 狩魂者团：规则包传 shouhunzhe
+pwsh -NoProfile -File .\run_live.ps1 -Rulebook shouhunzhe -Profile 失乐园-第一车
 ```
 
 实时链路传入命名声纹档案后，会直接用档案做人声纹识别（不再在线聚类），并在每句转写后再用整段音频声纹复核；1 秒内且声纹无结果的短句会先拼接相邻语音再分类，仍不可靠则跟随前一句说话人。字幕里直接显示姓名；未传 `-Profile` 时退回在线聚类，可在网页手动标名。
@@ -153,7 +155,8 @@ data/
 ## 词表
 
 - `data/terms/ttrpg_common.json`：通用。
-- `data/terms/coc7.json`：规则包。
+- `data/terms/coc7.json`：克苏鲁的呼唤 7 版规则包。
+- `data/terms/shouhunzhe.json`：狩魂者 TRPG 规则包，收录核心规则术语（身份、属性、派生资源、检定、标签、战斗）；具体武技、术法、凭术、阵法、专长、道具，以及战斗分级、主持工具和扩展专名未收录。跑狩魂者团时传 `-Rulebook shouhunzhe`。
 - `data/terms/module_*.json`：模组包，放专名、别名与常见误听写法。
 - `data/terms/session_<id>.json`：会话内临时词。
 
