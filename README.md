@@ -45,15 +45,15 @@ pwsh -NoProfile -File .\run_live.ps1 -Rulebook shouhunzhe -Profile 失乐园-第
 
 实时链路传入命名声纹档案后，会直接用档案做人声纹识别（不再在线聚类），并在每句转写后再用整段音频声纹复核；1 秒内且声纹无结果的短句会先拼接相邻语音再分类，仍不可靠则跟随前一句说话人。字幕里直接显示姓名；未传 `-Profile` 时退回在线聚类，可在网页手动标名。
 
+未传 `-Rulebook` 时，`run_live.ps1` 会列出 `data/terms` 里的规则包供交互选择（直接回车默认 `coc7`）；由脚本调用等非交互环境自动使用 `coc7`。
+
 可选：直接消费 Cueboard 按说话人分流的音频（不运行声纹分离模型，说话人身份由 Cueboard 提供；原麦克风+声纹分离链路仍可通过默认 `--input mic` 使用）：
 
 ```powershell
 pwsh -NoProfile -File .\run_live.ps1 -Input cueboard -CueboardAddr 127.0.0.1:8767
 ```
 
-```bat
-start_live.bat 8765 cueboard
-```
+双击 `start_live.bat` 可一键启动：只询问规则包、音频来源（麦克风 + 系统声 / Cueboard）和可选模组词表；端口、虚拟环境、UTF-8 与禁用 LLM 均使用固定默认值。需要 `-Profile`、`-Wav`、`-Port` 等完整参数时仍通过 `run_live.ps1` 传递。
 
 无采集设备时可用 wav 按倍速模拟（参数换成实际 wav 路径）：
 
@@ -68,6 +68,8 @@ pwsh -NoProfile -File .\run.ps1 -Video "E:\...\录屏.mp4" -Speed 4 -Rulebook co
 # 已知人数时可直接指定，例如 5 人：
 pwsh -NoProfile -File .\run.ps1 -Video "E:\...\录屏.mp4" -Start 0 -Duration 0 -Speakers 5 -TranscribeOnly
 ```
+
+`run.ps1` 未传 `-Rulebook` 时同样会列出规则包供交互选择；非交互环境默认 `coc7`。
 
 只转写不启动服务：
 
